@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CricketBoard - Real-Time Cricket Scoreboard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="logo">Cricket<span>Board</span></div>
+  <div class="nav-right">
+    <span id="hello"></span>
+    <button id="btnLogin" class="btn light" onclick="openDialog('authDlg')">Login / Register</button>
+    <button id="btnProfile" class="btn outline" onclick="openProfile()" hidden>Profile</button>
+    <button id="btnAdmin" class="btn outline" onclick="openAdmin()" hidden>Admin</button>
+    <button id="btnLogout" class="btn light" onclick="logout()" hidden>Log out</button>
+  </div>
+</header>
+
+<!-- ===== HERO + DASHBOARD ===== -->
+<section class="hero">
+  <h1>Every ball. Every run. Live.</h1>
+  <p>Follow live, upcoming and completed cricket matches in one place.</p>
+  <div class="stats" id="stats"></div>
+</section>
+
+<main>
+  <!-- ===== SEARCH + FILTER ===== -->
+  <div class="controls">
+    <input id="search" placeholder="Search team, match or venue" oninput="showMatches()">
+    <select id="filter" onchange="showMatches()">
+      <option value="all">All matches</option>
+      <option value="Live">Live</option>
+      <option value="Upcoming">Upcoming</option>
+      <option value="Completed">Completed</option>
+    </select>
+    <button class="btn" onclick="getMatches()">Refresh</button>
+  </div>
+  <p id="info" class="info"></p>
+
+  <!-- ===== MATCH CARDS ===== -->
+  <div id="matches" class="grid"></div>
+
+  <!-- ===== WATCHLIST ===== -->
+  <section id="watchBox" hidden>
+    <h2>My Watchlist</h2>
+    <div id="watchlist" class="list"></div>
+  </section>
+</main>
+
+<footer>CricketBoard &middot; HTML, CSS, JavaScript &middot; Data from CricAPI</footer>
+
+<!-- ===== LOGIN / REGISTER ===== -->
+<dialog id="authDlg">
+  <div class="tabs">
+    <button id="tabLogin" class="on" onclick="showTab('login')">Login</button>
+    <button id="tabReg" onclick="showTab('register')">Register</button>
+  </div>
+
+  <div id="loginPane">
+    <div class="demo">
+      <b>Try the demo</b>
+      <div>
+        <button class="btn small" onclick="demoLogin('admin')">Login as Demo Admin</button>
+        <button class="btn small outline-dark" onclick="demoLogin('user')">Login as Demo User</button>
+      </div>
+      <small>Admin: admin@demo.com / admin123 &nbsp;|&nbsp; User: user@demo.com / user123</small>
+    </div>
+    <label>Email<input id="logEmail" placeholder="you@example.com"></label>
+    <label>Password<input id="logPass" type="password" placeholder="Password"></label>
+    <p id="logMsg" class="error"></p>
+    <button class="btn" onclick="login()">Login</button>
+    <button class="btn outline-dark" onclick="closeDialog('authDlg')">Close</button>
+  </div>
+
+  <div id="registerPane" hidden>
+    <label>Full name<input id="regName" placeholder="Your name"></label>
+    <label>Email<input id="regEmail" placeholder="you@example.com"></label>
+    <label>Password (min 6 characters)<input id="regPass" type="password" placeholder="Password"></label>
+    <p id="regMsg" class="error"></p>
+    <button class="btn" onclick="register()">Create account</button>
+    <button class="btn outline-dark" onclick="closeDialog('authDlg')">Close</button>
+  </div>
+</dialog>
+
+<!-- ===== PROFILE ===== -->
+<dialog id="profDlg">
+  <h3>My Profile</h3>
+  <label>Full name<input id="profName"></label>
+  <label>Email<input id="profEmail" disabled></label>
+  <label>Favourite team<input id="profTeam" placeholder="e.g. India"></label>
+  <p id="profMsg" class="error"></p>
+  <button class="btn" onclick="saveProfile()">Save</button>
+  <button class="btn outline-dark" onclick="closeDialog('profDlg')">Close</button>
+</dialog>
+
+<!-- ===== ADMIN ===== -->
+<dialog id="adminDlg">
+  <h3>Admin Controls</h3>
+  <input type="hidden" id="mId">
+  <div class="two">
+    <label>Team A<input id="mA"></label>
+    <label>Team B<input id="mB"></label>
+    <label>Score A (e.g. 180/4)<input id="mSA"></label>
+    <label>Score B<input id="mSB"></label>
+    <label>Venue<input id="mV"></label>
+    <label>Status
+      <select id="mS"><option>Live</option><option>Upcoming</option><option>Completed</option></select>
+    </label>
+  </div>
+  <p id="mMsg" class="error"></p>
+  <button class="btn" onclick="saveManual()">Save match</button>
+  <button class="btn outline-dark" onclick="closeDialog('adminDlg')">Close</button>
+
+  <h4>Manual matches</h4>
+  <div id="manualList" class="list"></div>
+  <h4>Users</h4>
+  <div id="userList" class="list"></div>
+</dialog>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
